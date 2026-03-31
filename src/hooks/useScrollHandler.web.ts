@@ -31,6 +31,9 @@ export const useScrollHandler = (_: never, onScroll?: ScrollableEvent) => {
   useEffect(() => {
     // biome-ignore lint: to be addressed!
     const element = findNodeHandle(scrollableRef.current) as any;
+    if (!element || typeof element.addEventListener !== 'function') {
+      return;
+    }
     let scrollOffset = 0;
     let supportsPassive = false;
     let maybePrevent = false;
